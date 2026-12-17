@@ -35,6 +35,7 @@ while (p < tok.length) {
   let empt = 0;
   for (let r = 0; r < N; r++) {
     const row = tok[p++];
+    if (row === undefined || row.length !== N) { bad = true; continue; } // malformed row: no completion
     for (let c = 0; c < N; c++) {
       const ch = row.charCodeAt(c);
       if (ch === 46) { empt++; continue; } // '.'
